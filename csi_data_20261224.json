@@ -2,7 +2,7 @@
   "meta": {
     "platform": "Community Supply Chain Intelligence (CSI)",
     "version": "1.1",
-    "generated_utc": "2026-12-24T05:23:13.734628+00:00",
+    "generated_utc": "2026-12-24T13:32:25.591064+00:00",
     "platform_status": "alert",
     "counts": {
       "ok": 11,
@@ -30,25 +30,25 @@
       },
       {
         "indicator": "ETB / USD (Ethiopian Birr)",
-        "notes": "Ethiopian Birr at 161.54 per USD -- significantly depreciated. Alert threshold: 70.00."
+        "notes": "Ethiopian Birr at 161.55 per USD -- significantly depreciated. Alert threshold: 70.00."
       },
       {
         "indicator": "BOB / USD (Bolivian Boliviano)",
-        "notes": "Bolivian Boliviano at 11.70 per USD -- significantly depreciated. Alert threshold: 8.00."
+        "notes": "Bolivian Boliviano at 11.67 per USD -- significantly depreciated. Alert threshold: 8.00."
       }
     ]
   },
   "indicators": [
     {
       "indicator": "Brent Crude Price",
-      "value": 93.31,
+      "value": 93.65,
       "unit": "USD/bbl",
       "source": "OilPriceAPI",
       "status": "watch",
-      "notes": "Brent ~$93.31/bbl (WTI $89.81 + $3.5 premium). Elevated.",
+      "notes": "Brent ~$93.65/bbl (WTI $90.15 + $3.5 premium). Elevated.",
       "sector": "energy",
       "region": "global",
-      "ts": "2026-12-24T05:18:51.487757+00:00"
+      "ts": "2026-12-24T13:27:20.753163+00:00"
     },
     {
       "indicator": "LNG / Natural Gas Spot",
@@ -59,7 +59,7 @@
       "notes": "Henry Hub $1.78/MMBtu.",
       "sector": "energy",
       "region": "global",
-      "ts": "2026-12-24T05:18:51.923363+00:00"
+      "ts": "2026-12-24T13:27:21.232607+00:00"
     },
     {
       "indicator": "Chokepoint -- Strait of Hormuz",
@@ -70,18 +70,18 @@
       "notes": "No significant disruption news for Strait of Hormuz in past 3 days.",
       "sector": "chokepoint",
       "region": "global",
-      "ts": "2026-12-24T05:19:08.589035+00:00"
+      "ts": "2026-12-24T13:27:35.916797+00:00"
     },
     {
       "indicator": "Chokepoint -- Bab-el-Mandeb",
-      "value": 2,
+      "value": 1,
       "unit": "news items (3d)",
       "source": "GDELT proxy",
       "status": "watch",
-      "notes": "2 shipping news items for Bab-el-Mandeb in past 3 days.",
+      "notes": "1 shipping news items for Bab-el-Mandeb in past 3 days.",
       "sector": "chokepoint",
       "region": "global",
-      "ts": "2026-12-24T05:19:31.892407+00:00"
+      "ts": "2026-12-24T13:27:54.161908+00:00"
     },
     {
       "indicator": "Chokepoint -- Suez Canal",
@@ -92,7 +92,7 @@
       "notes": "No significant disruption news for Suez Canal in past 3 days.",
       "sector": "chokepoint",
       "region": "global",
-      "ts": "2026-12-24T05:19:47.717132+00:00"
+      "ts": "2026-12-24T13:28:07.985798+00:00"
     },
     {
       "indicator": "Chokepoint -- Strait of Malacca",
@@ -103,7 +103,7 @@
       "notes": "No significant disruption news for Strait of Malacca in past 3 days.",
       "sector": "chokepoint",
       "region": "global",
-      "ts": "2026-12-24T05:20:04.366687+00:00"
+      "ts": "2026-12-24T13:28:23.187273+00:00"
     },
     {
       "indicator": "FAO Food Price Index (FFPI)",
@@ -114,7 +114,7 @@
       "notes": "FAO FFPI: 132.0 points (November 2026).",
       "sector": "food",
       "region": "global",
-      "ts": "2026-12-24T05:20:04.841524+00:00"
+      "ts": "2026-12-24T13:28:23.815422+00:00"
     },
     {
       "indicator": "Ethiopia -- Retail Maize Price",
@@ -125,7 +125,7 @@
       "notes": "~$45.0/100kg Maize -- 2025 estimate. Update from fpma.fao.org.",
       "sector": "food",
       "region": "East Africa",
-      "ts": "2026-12-24T05:20:04.841534+00:00"
+      "ts": "2026-12-24T13:28:23.815440+00:00"
     },
     {
       "indicator": "Nepal -- Retail Rice Price",
@@ -136,7 +136,7 @@
       "notes": "~$38.0/100kg Rice -- 2025 estimate. Update from fpma.fao.org.",
       "sector": "food",
       "region": "South Asia",
-      "ts": "2026-12-24T05:20:04.841536+00:00"
+      "ts": "2026-12-24T13:28:23.815442+00:00"
     },
     {
       "indicator": "Bolivia -- Retail Maize Price",
@@ -147,7 +147,7 @@
       "notes": "~$32.0/100kg Maize -- 2025 estimate. Update from fpma.fao.org.",
       "sector": "food",
       "region": "Andean LatAm",
-      "ts": "2026-12-24T05:20:04.841538+00:00"
+      "ts": "2026-12-24T13:28:23.815444+00:00"
     },
     {
       "indicator": "Urea Fertilizer Price (Leading Food Indicator)",
@@ -158,7 +158,7 @@
       "notes": "Manual update required. Urea leads food prices by 4-6 months.",
       "sector": "food",
       "region": "global",
-      "ts": "2026-12-24T05:20:04.841539+00:00"
+      "ts": "2026-12-24T13:28:23.815446+00:00"
     },
     {
       "indicator": "Baltic Dry Index (BDI)",
@@ -169,7 +169,7 @@
       "notes": "ERROR: BDI unavailable",
       "sector": "freight",
       "region": "global",
-      "ts": "2026-12-24T05:20:05.217423+00:00"
+      "ts": "2026-12-24T13:28:24.136510+00:00"
     },
     {
       "indicator": "GloFAS Global Water Stress Signal",
@@ -180,7 +180,7 @@
       "notes": "GloFAS: no exceptional water stress signals.",
       "sector": "water",
       "region": "global",
-      "ts": "2026-12-24T05:20:06.767670+00:00"
+      "ts": "2026-12-24T13:28:25.446707+00:00"
     },
     {
       "indicator": "Global Safe Water Access (JMP)",
@@ -191,18 +191,18 @@
       "notes": "~2.2B people lack safely managed drinking water. Update annually.",
       "sector": "water",
       "region": "global",
-      "ts": "2026-12-24T05:20:06.767677+00:00"
+      "ts": "2026-12-24T13:28:25.446722+00:00"
     },
     {
       "indicator": "Supply Shock News Volume",
-      "value": null,
-      "unit": "",
+      "value": 0.0,
+      "unit": "% global coverage",
       "source": "GDELT DOC 2.0",
-      "status": "error",
-      "notes": "ERROR: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=supply%20chain%20disruption%20energy%20food&mode=timelinevol&timespan=7d&timezoom=yes&TIMELINESMOOTH=3&format=json",
+      "status": "ok",
+      "notes": "No timeline data for theme WB_639_CONFLICT_PREVENTION.",
       "sector": "geopolitical",
       "region": "global",
-      "ts": "2026-12-24T05:20:53.131200+00:00"
+      "ts": "2026-12-24T13:29:09.124705+00:00"
     },
     {
       "indicator": "Energy Crisis News Volume",
@@ -213,18 +213,18 @@
       "notes": "ERROR: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=energy%20crisis%20fuel%20shortage%20developing&mode=timelinevol&timespan=7d&timezoom=yes&TIMELINESMOOTH=3&format=json",
       "sector": "geopolitical",
       "region": "global",
-      "ts": "2026-12-24T05:21:49.598798+00:00"
+      "ts": "2026-12-24T13:30:03.002158+00:00"
     },
     {
       "indicator": "Food Crisis News Volume",
-      "value": 0.0,
-      "unit": "% global coverage",
+      "value": null,
+      "unit": "",
       "source": "GDELT DOC 2.0",
-      "status": "ok",
-      "notes": "No timeline data for theme TAX_FAMINE.",
+      "status": "error",
+      "notes": "ERROR: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=food%20crisis%20famine%20food%20insecurity%20Africa%20Asia&mode=timelinevol&timespan=7d&timezoom=yes&TIMELINESMOOTH=3&format=json",
       "sector": "geopolitical",
       "region": "global",
-      "ts": "2026-12-24T05:22:17.835211+00:00"
+      "ts": "2026-12-24T13:31:19.467877+00:00"
     },
     {
       "indicator": "Health Emergency News Volume",
@@ -235,7 +235,7 @@
       "notes": "ERROR: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=disease%20outbreak%20health%20emergency%20developing%20countries&mode=timelinevol&timespan=7d&timezoom=yes&TIMELINESMOOTH=3&format=json",
       "sector": "geopolitical",
       "region": "global",
-      "ts": "2026-12-24T05:23:11.249397+00:00"
+      "ts": "2026-12-24T13:32:22.399162+00:00"
     },
     {
       "indicator": "Population without safely managed drinking water",
@@ -246,7 +246,7 @@
       "notes": "2.2B lack safely managed drinking water (JMP 2023). Update from washdata.org annually.",
       "sector": "wash",
       "region": "global",
-      "ts": "2026-12-24T05:23:11.249432+00:00"
+      "ts": "2026-12-24T13:32:22.399211+00:00"
     },
     {
       "indicator": "Population without basic sanitation",
@@ -257,7 +257,7 @@
       "notes": "3.5B lack safely managed sanitation (JMP 2023).",
       "sector": "wash",
       "region": "global",
-      "ts": "2026-12-24T05:23:11.249434+00:00"
+      "ts": "2026-12-24T13:32:22.399213+00:00"
     },
     {
       "indicator": "Population practicing open defecation",
@@ -268,7 +268,7 @@
       "notes": "419M still practicing open defecation (JMP 2023).",
       "sector": "wash",
       "region": "global",
-      "ts": "2026-12-24T05:23:11.249437+00:00"
+      "ts": "2026-12-24T13:32:22.399215+00:00"
     },
     {
       "indicator": "WHO DON -- Pilot Region Health Signal",
@@ -279,7 +279,7 @@
       "notes": "No recent WHO DONs for pilot regions. Recent: ",
       "sector": "health",
       "region": "global",
-      "ts": "2026-12-24T05:23:11.824999+00:00"
+      "ts": "2026-12-24T13:32:23.136533+00:00"
     },
     {
       "indicator": "MV Hondius -- Andes Virus (Hantavirus) Outbreak",
@@ -290,7 +290,7 @@
       "notes": "Andes virus -- only human-to-human transmissible hantavirus. MV Hondius cruise ship departed Ushuaia, Argentina April 1 2026. 8 cases (6 confirmed, 2 probable), 3 deaths (CFR 38%) as of May 8 2026. 45-day monitoring window extends to ~June 15 2026. No antiviral treatment exists. WHO global risk: LOW.",
       "sector": "health",
       "region": "Global -- 23 nationalities, 6+ countries",
-      "ts": "2026-12-24T05:23:11.825051+00:00"
+      "ts": "2026-12-24T13:32:23.136616+00:00"
     },
     {
       "indicator": "Ethiopia -- Marburg Virus Disease Outbreak (RESOLVED Jan 2026)",
@@ -301,7 +301,7 @@
       "notes": "RESOLVED Jan 26 2026. First-ever MVD outbreak in Ethiopia. Retained for pilot region health baseline context.",
       "sector": "health",
       "region": "East Africa -- Ethiopia (pilot region)",
-      "ts": "2026-12-24T05:23:11.825054+00:00"
+      "ts": "2026-12-24T13:32:23.136619+00:00"
     },
     {
       "indicator": "Ebola -- Bundibugyo virus (DRC / Uganda)",
@@ -312,7 +312,7 @@
       "notes": "PHEIC declared May 16 2026. Suspected: 513 | Confirmed: 30 | Deaths: 131. Ituri Province DRC + Kinshasa, Goma, Kampala, Fort Portal Uganda. NO approved vaccine or therapeutic for Bundibugyo strain (CFR 25-50%). US Title 42 active: DRC/Uganda/South Sudan entry restrictions. Aid cuts caused ~3 week undetected spread.",
       "sector": "health",
       "region": "Sub-Saharan Africa",
-      "ts": "2026-12-24T05:23:12.371373+00:00"
+      "ts": "2026-12-24T13:32:23.695985+00:00"
     },
     {
       "indicator": "Ebola -- confirmed lab cases",
@@ -323,7 +323,7 @@
       "notes": "30 lab-confirmed. Initial DRC tests only detect Zaire strain, not Bundibugyo. Current numbers are a floor, not a ceiling.",
       "sector": "health",
       "region": "DRC / Uganda",
-      "ts": "2026-12-24T05:23:12.371380+00:00"
+      "ts": "2026-12-24T13:32:23.696005+00:00"
     },
     {
       "indicator": "Hantavirus -- Andes virus / MV Hondius cluster",
@@ -334,7 +334,7 @@
       "notes": "Contained cluster: 9 confirmed, 3 deaths, 12+ countries post-repatriation. MV Hondius departed Ushuaia Apr 1 2026, visited Antarctica/South Georgia/Tristan da Cunha. Andes virus = ONLY hantavirus with human-to-human transmission. CFR ~38%. No antiviral treatment. WHO global risk: LOW. Ship arrived Rotterdam May 18 2026.",
       "sector": "health",
       "region": "Multi-country (South Atlantic origin)",
-      "ts": "2026-12-24T05:23:13.130635+00:00"
+      "ts": "2026-12-24T13:32:25.145264+00:00"
     },
     {
       "indicator": "Active WHO PHEICs",
@@ -345,95 +345,95 @@
       "notes": "1 active PHEIC: Ebola/Bundibugyo (DRC+Uganda, declared May 16 2026). Hantavirus/Andes: monitoring, not declared PHEIC. COVID-19 PHEIC ended May 2023. mpox PHEIC ended Aug 2023.",
       "sector": "health",
       "region": "Global",
-      "ts": "2026-12-24T05:23:13.130644+00:00"
+      "ts": "2026-12-24T13:32:25.145281+00:00"
     },
     {
       "indicator": "BDT / USD (Bangladeshi Taka)",
-      "value": 124.9076,
+      "value": 124.8872,
       "unit": "BDT per USD",
       "source": "Open Exchange Rates / Stooq",
       "status": "ok",
-      "notes": "Bangladeshi Taka at 124.91 per USD -- within normal range.",
+      "notes": "Bangladeshi Taka at 124.89 per USD -- within normal range.",
       "sector": "currency",
       "region": "South Asia",
-      "ts": "2026-12-24T05:23:13.401474+00:00"
+      "ts": "2026-12-24T13:32:25.385650+00:00"
     },
     {
       "indicator": "KES / USD (Kenyan Shilling)",
-      "value": 130.14,
+      "value": 130.08,
       "unit": "KES per USD",
       "source": "Open Exchange Rates / Stooq",
       "status": "watch",
-      "notes": "Kenyan Shilling at 130.14 per USD -- under pressure. Watch threshold: 130.00.",
+      "notes": "Kenyan Shilling at 130.08 per USD -- under pressure. Watch threshold: 130.00.",
       "sector": "currency",
       "region": "East Africa",
-      "ts": "2026-12-24T05:23:13.401482+00:00"
+      "ts": "2026-12-24T13:32:25.385665+00:00"
     },
     {
       "indicator": "ETB / USD (Ethiopian Birr)",
-      "value": 161.5378,
+      "value": 161.5466,
       "unit": "ETB per USD",
       "source": "Open Exchange Rates / Stooq",
       "status": "alert",
-      "notes": "Ethiopian Birr at 161.54 per USD -- significantly depreciated. Alert threshold: 70.00.",
+      "notes": "Ethiopian Birr at 161.55 per USD -- significantly depreciated. Alert threshold: 70.00.",
       "sector": "currency",
       "region": "East Africa",
-      "ts": "2026-12-24T05:23:13.401485+00:00"
+      "ts": "2026-12-24T13:32:25.385669+00:00"
     },
     {
       "indicator": "BOB / USD (Bolivian Boliviano)",
-      "value": 11.6994,
+      "value": 11.6745,
       "unit": "BOB per USD",
       "source": "Open Exchange Rates / Stooq",
       "status": "alert",
-      "notes": "Bolivian Boliviano at 11.70 per USD -- significantly depreciated. Alert threshold: 8.00.",
+      "notes": "Bolivian Boliviano at 11.67 per USD -- significantly depreciated. Alert threshold: 8.00.",
       "sector": "currency",
       "region": "Andean LatAm",
-      "ts": "2026-12-24T05:23:13.401487+00:00"
+      "ts": "2026-12-24T13:32:25.385686+00:00"
     },
     {
       "indicator": "PEN / USD (Peruvian Sol)",
-      "value": 3.4799,
+      "value": 3.4923,
       "unit": "PEN per USD",
       "source": "Open Exchange Rates / Stooq",
       "status": "ok",
-      "notes": "Peruvian Sol at 3.48 per USD -- within normal range.",
+      "notes": "Peruvian Sol at 3.49 per USD -- within normal range.",
       "sector": "currency",
       "region": "Andean LatAm",
-      "ts": "2026-12-24T05:23:13.401489+00:00"
+      "ts": "2026-12-24T13:32:25.385689+00:00"
     },
     {
       "indicator": "MXN / USD (Mexican Peso)",
-      "value": 19.9205,
+      "value": 19.9649,
       "unit": "MXN per USD",
       "source": "Open Exchange Rates / Stooq",
       "status": "watch",
-      "notes": "Mexican Peso at 19.92 per USD -- under pressure. Watch threshold: 18.00.",
+      "notes": "Mexican Peso at 19.96 per USD -- under pressure. Watch threshold: 18.00.",
       "sector": "currency",
       "region": "Latin America",
-      "ts": "2026-12-24T05:23:13.401491+00:00"
+      "ts": "2026-12-24T13:32:25.385691+00:00"
     },
     {
       "indicator": "CLP / USD (Chilean Peso)",
-      "value": 1010.101,
+      "value": 1014,
       "unit": "CLP per USD",
       "source": "Open Exchange Rates / Stooq",
       "status": "watch",
-      "notes": "Chilean Peso at 1010.10 per USD -- under pressure. Watch threshold: 950.00.",
+      "notes": "Chilean Peso at 1014.00 per USD -- under pressure. Watch threshold: 950.00.",
       "sector": "currency",
       "region": "Latin America",
-      "ts": "2026-12-24T05:23:13.401493+00:00"
+      "ts": "2026-12-24T13:32:25.385697+00:00"
     },
     {
       "indicator": "NPR / USD (Nepalese Rupee)",
-      "value": 148.571,
+      "value": 148.7685,
       "unit": "NPR per USD",
       "source": "Open Exchange Rates / Stooq",
       "status": "watch",
-      "notes": "Nepalese Rupee at 148.57 per USD -- under pressure. Watch threshold: 135.00.",
+      "notes": "Nepalese Rupee at 148.77 per USD -- under pressure. Watch threshold: 135.00.",
       "sector": "currency",
       "region": "South Asia",
-      "ts": "2026-12-24T05:23:13.401498+00:00"
+      "ts": "2026-12-24T13:32:25.385704+00:00"
     },
     {
       "indicator": "Thwaites Eastern Ice Shelf -- stability",
@@ -444,7 +444,7 @@
       "notes": "Shelf velocity: ~2,000 m/yr (tripled since 2020). BAS has pre-written collapse press release. Glacier flow +33% since 2020. Shelf collapse triggers multi-decade West Antarctic cascade. Full WAIS collapse potential: +3.3m global sea level (centuries timescale). ACUTE: Drake Passage iceberg hazard for shipping. LONG-TERM: Bangladesh, Kenya coast, Pacific ODA islands face existential risk.",
       "sector": "climate",
       "region": "Antarctica / Global",
-      "ts": "2026-12-24T05:23:13.734610+00:00"
+      "ts": "2026-12-24T13:32:25.591025+00:00"
     },
     {
       "indicator": "Iceberg A23a -- lifecycle",
@@ -455,7 +455,7 @@
       "notes": "CLOSED. A23a fully disintegrated as of April 3 2026. Was world's largest iceberg (~4,000 km2). Floating ice melt = no direct sea level contribution. Record now held by D15a, grounded on Antarctic coastline.",
       "sector": "climate",
       "region": "South Georgia / Southern Ocean",
-      "ts": "2026-12-24T05:23:13.734616+00:00"
+      "ts": "2026-12-24T13:32:25.591042+00:00"
     }
   ]
 }
