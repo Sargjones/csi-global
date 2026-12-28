@@ -1,5 +1,42 @@
 {
- "passages": {},
+ "passages": {
+  "hormuz": {
+   "date": "2026-12-20",
+   "ships": 3.7,
+   "ships_2022": 93.5,
+   "change": -96
+  },
+  "bab": {
+   "date": "2026-12-20",
+   "ships": 28.6,
+   "ships_2022": 67.1,
+   "change": -57
+  },
+  "suez": {
+   "date": "2026-12-20",
+   "ships": 43.0,
+   "ships_2022": 67.1,
+   "change": -36
+  },
+  "panama": {
+   "date": "2026-12-20",
+   "ships": 27.6,
+   "ships_2022": 33.4,
+   "change": -17
+  },
+  "malacca": {
+   "date": "2026-12-20",
+   "ships": 213.1,
+   "ships_2022": 207.1,
+   "change": 3
+  },
+  "cape": {
+   "date": "2026-12-20",
+   "ships": 72.3,
+   "ships_2022": 43.8,
+   "change": 65
+  }
+ },
  "ebola": {
   "date": "2026-12-22",
   "cases": 13759,
@@ -7,14 +44,7 @@
   "url": "https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026/2026-12-23"
  },
  "meta": {
-  "generated_utc": "2026-12-28T13:19:24+00:00",
-  "not_updated": [
-   "Ships, Hormuz",
-   "Ships, Mandeb",
-   "Ships, Suez",
-   "Ships, Panama",
-   "Ships, Malacca",
-   "Ships, Good Hope"
-  ]
+  "generated_utc": "2026-12-28T13:33:57+00:00",
+  "not_updated": []
  }
 }
