@@ -1,0 +1,73 @@
+{
+ "status": "draft",
+ "note": "Drafts for review. Not alerts, and not sent to anyone. Do not use a message after its end date.",
+ "written": "2026-12-28",
+ "messages": [
+  {
+   "place": "Cuba's neighbours",
+   "level": "watch",
+   "language": "en",
+   "written": "2026-12-28",
+   "ends": "2026-12-31",
+   "characters": 153,
+   "text": "CSI DRAFT 28 Dec: US strikes hit Havana. We found no fuel, food or water shortage in nearby islands. Flights may change, so check first. Valid to 31 Dec.",
+   "sources": [
+    "https://www.cbsnews.com/news/cuba-us-military-strikes/",
+    "https://skift.com/2026/12/28/u-s-strikes-on-cuba-disrupt-flights-to-jamaica-mexico-and-venezuela",
+    "https://www.aljazeera.com/news/2026/12/27/dominican-republic-seizes-cuba-bound-fuel-shipment"
+   ]
+  },
+  {
+   "place": "Bangladesh",
+   "level": "prepare",
+   "language": "en",
+   "written": "2026-12-28",
+   "ends": "2027-01-10",
+   "characters": 155,
+   "text": "CSI DRAFT 28 Dec: Gulf fuel supply is still limited. Planting boro rice? Ask your dealer now about diesel and urea to April. Charge lamps when power is on.",
+   "sources": [
+    "https://thefinancialexpress.com.bd/trade/bangladesh-to-import-10-lng-cargoes-this-month",
+    "https://www.dailywaadaa.com/analysis/2026/11/27/not-famine-perhaps-but-is-hunger-looming"
+   ]
+  },
+  {
+   "place": "Kenya",
+   "level": "easing",
+   "language": "en",
+   "written": "2026-12-28",
+   "ends": "2027-01-14",
+   "characters": 158,
+   "text": "CSI DRAFT 28 Dec: Nairobi kerosene is down to KSh 195.24 a litre until 14 Jan. Diesel is KSh 224.76. Planting in March? Ask early about subsidised fertiliser.",
+   "sources": [
+    "https://africa.dailynewsegypt.com/kenya-epra-fuel-prices-kerosene-cut/",
+    "https://news.mongabay.com/2026/07/running-on-empty-how-the-gulf-war-is-threatening-kenyas-food-security/amp/"
+   ]
+  },
+  {
+   "place": "Bolivia",
+   "level": "watch",
+   "language": "en",
+   "written": "2026-12-28",
+   "ends": "2027-01-05",
+   "characters": 151,
+   "text": "CSI DRAFT 28 Dec: Fuel is moving again but some stations have queues. Before a long trip, check roads and fuel. Replace cooking gas before it runs out.",
+   "sources": [
+    "https://abi.bo/ypfb-despacha-57-millones-de-litros-diarios-de-diesel-y-garantiza-el-abastecimiento-en-bolivia/",
+    "https://larazon.bo/economia-y-empresa/2026/12/26/anh-descarta-irregularidades-en-combustibles-y-atribuye-filas-a-demanda-por-fin-de-ano/"
+   ]
+  },
+  {
+   "place": "Peru",
+   "level": "prepare",
+   "language": "en",
+   "written": "2026-12-28",
+   "ends": "2027-01-14",
+   "characters": 160,
+   "text": "CSI DRAFT 28 Dec: Strong coastal El Nino may last to March. Heavy rain is possible. Store 3 days of water, 4 litres a person a day. Know the way to high ground.",
+   "sources": [
+    "https://enfen.imarpe.gob.pe/download/comunicado-oficial-enfen-n-22-2026/",
+    "https://cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html"
+   ]
+  }
+ ]
+}
