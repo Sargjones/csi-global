@@ -242,6 +242,47 @@ def rates():
     return day, {c: round(float(body["rates"][c]), 4) for c in CURRENCIES if c in body["rates"]}
 
 
+# ---- Food prices in shops, by country: FAO consumer price indices ---------------------
+SHOPS = {"Kenya": "KEN", "Peru": "PER", "Bangladesh": "BGD", "Bolivia (Plurinational State of)": "BOL", "Jamaica": "JAM", "Canada": "CAN"}
+SHOP_FILES = ["https://bulks-faostat.fao.org/production/ConsumerPriceIndices_E_All_Data_(Normalized).zip",
+              "https://fenixservices.fao.org/faostat/static/bulkdownloads/ConsumerPriceIndices_E_All_Data_(Normalized).zip"]
+
+
+def shop_rows(raw):
+    """Yearly change in shop food prices since 2019, from the zip file."""
+    out = {}
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        name = max((n for n in z.namelist() if n.lower().endswith(".csv")), key=lambda n: z.getinfo(n).file_size)
+        with z.open(name) as f:
+            for row in csv.DictReader(io.TextIOWrapper(f, encoding="utf-8-sig", errors="replace")):
+                code = SHOPS.get((row.get("Area") or "").strip())
+                if not code or (row.get("Item") or "").strip().lower() != "food price inflation":
+                    continue
+                try:
+                    month = datetime.strptime(row["Months"].strip()[:3], "%b").month
+                    year, value = int(row["Year"]), float(row["Value"])
+                except (KeyError, ValueError):
+                    continue
+                if year >= 2019 and -50 < value < 500:
+                    out.setdefault(code, {})[f"{year}-{month:02d}"] = round(value, 1)
+    return {c: sorted(map(list, p.items())) for c, p in out.items()}
+
+
+def shop_food(today):
+    error = None
+    for url in SHOP_FILES:
+        try:
+            found = shop_rows(get(url).content)
+            if len(found) < 3:
+                raise ValueError(f"only {len(found)} countries found")
+            newest = max(p[-1][0] for p in found.values())
+            fresh(date.fromisoformat(newest + "-28"), 300, today)
+            return found
+        except Exception as e:
+            error = e
+    raise error
+
+
 # ---- Ebola: European Centre for Disease Prevention and Control -----------------------
 def ebola(today):
     page = "https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026"
@@ -317,6 +358,10 @@ def main(today=None):
     attempt("Food prices", prices)
     attempt("Fertilizer and gas", lambda: series.update(pink_sheet(today)))
     attempt("Exchange rates", money)
+    # a large file that changes every few months, so once a week is enough
+    if series.get("food_shops_checked", "") < (today - timedelta(days=6)).isoformat():
+        attempt("Shop food prices by country",
+                lambda: series.update(food_shops=shop_food(today), food_shops_checked=today.isoformat()))
     attempt("Ebola", outbreak)
 
     now["meta"] = {"generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "not_updated": failed}
