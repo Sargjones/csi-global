@@ -14,6 +14,7 @@ import json
 import os
 import re
 import sys
+import time
 import zipfile
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -48,22 +49,59 @@ def fresh(day, limit, today):
 
 
 # ---- Ships through each passage: IMF PortWatch ---------------------------------------
-def passage(word, today):
-    """Average ships a day for each week since January 2022, newest week last."""
-    days, start = {}, 0
-    while True:
+# The full table as one file. The IMF's query service has been slow since October 2026 and
+# refuses anything that takes it more than about ten seconds, so it is only the second choice.
+PORT_FILE = "https://hub.arcgis.com/api/download/v1/items/3da2b9ca97684916b75c4013f95d18ab/csv"
+PORT_IDS = {"Suez": 1, "Panama": 2, "Mandeb": 4, "Malacca": 5, "Hormuz": 6, "Good Hope": 7}
+
+
+def port_rows():
+    """Every row of the IMF file since 2022, as (name, day, ships)."""
+    for wait in (0, 15, 30):            # the file is sometimes still being prepared
+        time.sleep(wait)
+        r = get(PORT_FILE, params={"redirect": "true", "layers": "0"})
+        text = r.content.decode("utf-8-sig", "replace")
+        if "portname" in text[:2000].lower():
+            break
+    else:
+        raise ValueError(f"no table in the file: {text[:80]!r}")
+    out = []
+    for row in csv.DictReader(io.StringIO(text)):
+        row = {(k or "").strip().lower(): v for k, v in row.items()}
+        try:
+            if row.get("year") and row.get("month") and row.get("day"):
+                day = date(int(float(row["year"])), int(float(row["month"])), int(float(row["day"])))
+            else:
+                day = date(*map(int, re.match(r"(\d{4})[-/](\d\d?)[-/](\d\d?)", row["date"]).groups()))
+            if day.year >= 2022:
+                out.append((row["portname"], day, float(row["n_total"])))
+        except (AttributeError, KeyError, TypeError, ValueError):
+            continue
+    if len(out) < 5000:
+        raise ValueError(f"only {len(out)} rows read from the file")
+    return out
+
+
+def port_query(word, today):
+    """The same figures from the query service, a year at a time to keep each request short."""
+    days = {}
+    for year in range(2022, today.year + 1):
         body = get(PORTWATCH, params={
-            "where": f"portname LIKE '%{word}%' AND year >= 2022", "outFields": "year,month,day,n_total",
-            "orderByFields": "year,month,day", "resultOffset": start, "resultRecordCount": 1000, "f": "json"}).json()
+            "where": f"portid='chokepoint{PORT_IDS[word]}' AND year={year}",
+            "outFields": "portname,year,month,day,n_total", "resultRecordCount": 1000, "f": "json"}).json()
         if "error" in body:
             raise ValueError(body["error"].get("message", "query refused"))
-        rows = [f["attributes"] for f in body.get("features", [])]
-        for a in rows:
+        for a in (f["attributes"] for f in body.get("features", [])):
+            if word not in str(a["portname"]):
+                raise ValueError(f"asked for {word}, got {a['portname']}")
             if a.get("n_total") is not None:
                 days[date(int(a["year"]), int(a["month"]), int(a["day"]))] = float(a["n_total"])
-        start += len(rows)
-        if not rows or not (body.get("exceededTransferLimit") or len(rows) == 1000):
-            break
+    return days
+
+
+def passage(word, today, rows=None):
+    """Average ships a day for each week since January 2022, newest week last."""
+    days = {d: n for name, d, n in rows or [] if word in name} or port_query(word, today)
     if len(days) < 400:
         raise ValueError(f"only {len(days)} days returned")
     last = max(days)
@@ -245,7 +283,7 @@ def main(today=None):
             print(f"  FAIL  {name}: {type(e).__name__} {str(e)[:160]}")
 
     def ships(key, word):
-        reading, weeks = passage(word, today)
+        reading, weeks = passage(word, today, rows)
         now["passages"][key] = reading
         series.setdefault("ships", {})[key] = weeks
 
@@ -268,6 +306,12 @@ def main(today=None):
             pts[day] = v
             series["money"][c] = sorted(map(list, pts.items()))
 
+    rows = []
+    try:
+        rows = port_rows()
+        print(f"  ok    IMF ship file, {len(rows)} rows")
+    except Exception as e:
+        print(f"  note  IMF ship file: {type(e).__name__} {str(e)[:160]}. Trying the query service.")
     for key, word in PASSAGES.items():
         attempt(f"Ships, {word}", lambda: ships(key, word))
     attempt("Food prices", prices)
