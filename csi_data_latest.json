@@ -7,7 +7,14 @@
   "url": "https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026/2026-12-23"
  },
  "meta": {
-  "generated_utc": "2026-12-28T02:48:08+00:00",
-  "not_updated": []
+  "generated_utc": "2026-12-28T13:19:24+00:00",
+  "not_updated": [
+   "Ships, Hormuz",
+   "Ships, Mandeb",
+   "Ships, Suez",
+   "Ships, Panama",
+   "Ships, Malacca",
+   "Ships, Good Hope"
+  ]
  }
 }
