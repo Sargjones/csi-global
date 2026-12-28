@@ -163,7 +163,7 @@ def food_rows(rows):
             v = float(r[1])
         except (TypeError, ValueError):
             continue
-        if d and d >= "2019-01" and 40 < v < 300:
+        if d and d >= "2018-01" and 40 < v < 300:
             pts.append([d, round(v, 1)])
     pts.sort()
     if len(pts) < 24:
