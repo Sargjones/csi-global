@@ -1,0 +1,13 @@
+{
+ "about": "Second counts for each sea passage, checked by hand. Each has the period it covers and how many days it stays fresh. The page compares them with the IMF count and says when they are out of date.",
+ "checked": "2026-12-30",
+ "hormuz": {"headline": "Down about 80%", "tone": "bad", "signals_off": true, "counts": [
+  {"who": "UK Maritime Trade Operations", "a_day": 25, "plus": true, "from": "2026-12-10", "to": "2026-12-16", "good_for": 24, "note": "confirmed crossings"}]},
+ "bab": {"headline": "Well below normal", "tone": "bad", "counts": [
+  {"who": "Lloyd’s List Intelligence", "a_day": 46, "from": "2026-11-01", "to": "2026-11-30", "good_for": 45},
+  {"who": "Joint Maritime Information Center", "a_day": 24, "from": "2026-12-24", "to": "2026-12-26", "good_for": 21, "note": "cargo ships and tankers"}]},
+ "suez": {"headline": "Recovering", "counts": [
+  {"who": "Suez Canal Authority", "a_day": 52, "from": "2026-11-01", "to": "2026-11-30", "good_for": 45}]},
+ "panama": {"headline": "Busy, with a tighter limit", "counts": [
+  {"who": "Panama Canal Authority", "a_day": 34, "from": "2026-11-01", "to": "2026-11-30", "good_for": 45}]}
+}

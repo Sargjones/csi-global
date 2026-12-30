@@ -4,7 +4,8 @@ Writes two files the page reads:
   csi_data_latest.json   the newest figure from each source, with its date
   csi_data_series.json   the history behind the charts
 
-Every source is official and needs no key, except exchange rates (Open Exchange Rates).
+Most sources need no key. Exchange rates (Open Exchange Rates) and radar (Global Fishing
+Watch) do. Second counts for the sea passages are checked by hand in passage_checks.json.
 If a source cannot be read, its last good figure stays, with its own date, and the
 page shows how old it is. A missing reading is never reported as normal.
 """
@@ -302,6 +303,97 @@ def ebola(today):
     return {"date": day.isoformat(), "cases": n(m[2]), "deaths": n(m[3]), "url": page}
 
 
+# ---- Radar: Global Fishing Watch -----------------------------------------------------
+# Radar sees a ship whether or not its radio signal is on. Satellites pass only every few
+# days, so this cannot count crossings. It can show what share of ships had no signal.
+# Radar results leave out the first kilometre from shore, so the canals cannot be covered.
+RADAR = "https://gateway.api.globalfishingwatch.org/v3/4wings/report"
+RADAR_LAST = "https://gateway.api.globalfishingwatch.org/v3/4wings/last-report"
+RADAR_BOX = {"hormuz": (55.6, 25.7, 57.2, 27.0), "bab": (42.6, 12.2, 43.8, 13.6),
+             "malacca": (100.6, 1.9, 102.6, 3.6)}
+
+
+def radar_count(box, matched, first, last, big_only=True):
+    """How many sightings radar made in a box between two days."""
+    w, s, e, n = box
+    head = {"Authorization": "Bearer " + os.environ["GFW_API_KEY"].strip()}
+    want = f"matched='{matched}'" + (" AND neural_vessel_type='Likely non-fishing'" if big_only else "")
+    ask = {"spatial-resolution": "LOW", "temporal-resolution": "ENTIRE", "datasets[0]": "public-global-sar-presence:latest",
+           "date-range": f"{first},{last}", "format": "JSON", "filters[0]": want}
+    area = {"geojson": {"type": "Polygon", "coordinates": [[[w, s], [e, s], [e, n], [w, n], [w, s]]]}}
+    r = WEB.post(RADAR, params=ask, json=area, headers=head, timeout=130)
+    for _ in range(4):                  # one report at a time, and a slow one is collected later
+        if r.status_code == 429:
+            time.sleep(45)
+            r = WEB.post(RADAR, params=ask, json=area, headers=head, timeout=130)
+        elif r.status_code in (502, 503, 504, 524):
+            time.sleep(45)
+            r = WEB.get(RADAR_LAST, headers=head, timeout=130)
+        else:
+            break
+    if r.status_code != 200:
+        raise ValueError(f"answered {r.status_code}: {r.text[:120]}")
+    body = r.json()
+    if "entries" not in body:
+        raise ValueError(f"no entries: {str(body)[:120]}")
+    rows = [x for part in body["entries"] or [] if part for v in part.values() for x in (v or [])]
+    if rows and not any("detections" in x for x in rows):
+        raise ValueError(f"no detections in the answer: {sorted(rows[0])}")
+    return sum(int(x.get("detections") or 0) for x in rows)
+
+
+def radar(today):
+    """The past 30 days, up to a week ago, and the same days a year earlier."""
+    last = today - timedelta(days=8)
+    out, big = {}, True
+    for key, box in RADAR_BOX.items():
+        got = {}
+        for name, end in (("now", last), ("year_ago", last - timedelta(days=364))):
+            days = (end - timedelta(days=29)).isoformat(), end.isoformat()
+            try:
+                off, on = (radar_count(box, m, *days, big) for m in ("false", "true"))
+            except ValueError as e:
+                if not big or out or got or "answered 4" not in str(e) or re.search("answered 40[13]", str(e)):
+                    raise
+                big = False             # the ship-type filter was refused, so count every ship
+                off, on = (radar_count(box, m, *days, big) for m in ("false", "true"))
+            got[name] = {"from": days[0], "to": days[1], "no_signal": off, "seen": off + on}
+        out[key] = got
+    if not sum(p["now"]["seen"] for p in out.values()):
+        raise ValueError("radar saw no ships anywhere, which cannot be right")
+    return {"checked": today.isoformat(), "without_fishing_boats": big, "places": out}
+
+
+# ---- St. Lawrence Seaway monthly traffic ---------------------------------------------
+def pair(text, label):
+    """Two years' totals and their difference, from a line such as '32 499 34 553 2054 6.32%'."""
+    m = re.search(re.escape(label) + r"([\s\d,.%-]+)", text)
+    words = re.findall(r"-?\d+", m[1].split("%")[0].replace(",", "")) if m else []
+    for i in range(1, 3):
+        for j in range(i + 1, i + 3):
+            for k in range(j + 1, j + 3):
+                try:
+                    a, b, c = (int("".join(words[x:y])) for x, y in ((0, i), (i, j), (j, k)))
+                except ValueError:
+                    continue
+                if a > 100 and abs(b - a - c) <= 1:
+                    return a, b
+    raise ValueError(f"could not read {label}")
+
+
+def seaway(today):
+    from pypdf import PdfReader
+    month = today.replace(day=1)
+    for _ in range(3):
+        posted, month = month, (month - timedelta(days=1)).replace(day=1)
+        r = WEB.get(f"https://greatlakes-seaway.com/wp-content/uploads/{posted:%Y/%m}/tonnage{month:%Y_%m}_en.pdf", timeout=60)
+        if r.status_code == 200 and r.content[:4] == b"%PDF":
+            text = " ".join(p.extract_text() or "" for p in PdfReader(io.BytesIO(r.content)).pages)
+            (a, b), (c, d) = pair(text, "Total Cargo"), pair(text, "Total Transits")
+            return {"month": f"{month:%Y-%m}", "cargo": b, "cargo_before": a, "ships": d, "ships_before": c, "url": r.url}
+    raise ValueError("no monthly report found")
+
+
 def read(path):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -312,7 +404,7 @@ def read(path):
 def main(today=None):
     today = today or datetime.now(timezone.utc).date()
     old, series = read(LATEST), read(SERIES)
-    now = {k: old.get(k, {}) for k in ("passages", "ebola")}
+    now = {k: old.get(k, {}) for k in ("passages", "ebola", "radar", "seaway")}
     failed = []
 
     def attempt(name, work):
@@ -363,6 +455,11 @@ def main(today=None):
         attempt("Shop food prices by country",
                 lambda: series.update(food_shops=shop_food(today), food_shops_checked=today.isoformat()))
     attempt("Ebola", outbreak)
+    attempt("Seaway traffic", lambda: now.update(seaway=max(now["seaway"], seaway(today), key=lambda x: x.get("month", ""))))
+    if not os.environ.get("GFW_API_KEY", "").strip():
+        print("  note  Radar: no GFW_API_KEY yet, so it was skipped")
+    elif now["radar"].get("checked", "") < (today - timedelta(days=6)).isoformat():
+        attempt("Radar", lambda: now.update(radar=radar(today)))
 
     now["meta"] = {"generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "not_updated": failed}
     LATEST.write_text(json.dumps(now, indent=1), encoding="utf-8")
