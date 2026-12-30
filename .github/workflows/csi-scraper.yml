@@ -11,10 +11,14 @@ on:
         required: false
         default: ""
 
+permissions:
+  contents: write
+  issues: write
+
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
 
     steps:
       - name: Checkout repo
@@ -26,14 +30,14 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: pip install requests beautifulsoup4 websocket-client
+        run: pip install requests pypdf
 
       - name: Run scraper
         continue-on-error: true
         env:
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
           OPENEXCHANGERATES_APP_ID: ${{ secrets.OPENEXCHANGERATES_APP_ID }}
-          AISSTREAM_API_KEY: ${{ secrets.AISSTREAM_API_KEY }}
+          GFW_API_KEY: ${{ secrets.GFW_API_KEY }}
         run: |
           if [ -n "${{ github.event.inputs.sector }}" ]; then
             python csi_scraper.py --sector ${{ github.event.inputs.sector }}
@@ -41,11 +45,18 @@ jobs:
             python csi_scraper.py
           fi
 
+      - name: Check our sources for closing notices (once a week)
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python source_watch.py
+
       - name: Commit updated JSON
         run: |
           git config user.name  "CSI Scraper"
           git config user.email "csi-scraper@users.noreply.github.com"
-          git add csi_data_latest.json csi_data_*.json || true
+          git add csi_data_*.json || true
+          git add source_watch.json || true
           git diff --cached --quiet || git commit -m "data: scraper run $(date -u +%Y-%m-%dT%H:%MZ)"
           git push
 
