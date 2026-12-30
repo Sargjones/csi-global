@@ -43,7 +43,54 @@
   "deaths": 6917,
   "url": "https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026/2026-12-23"
  },
- "radar": {},
+ "radar": {
+  "checked": "2026-12-30",
+  "without_fishing_boats": true,
+  "places": {
+   "hormuz": {
+    "now": {
+     "from": "2026-11-23",
+     "to": "2026-12-22",
+     "no_signal": 582,
+     "seen": 779
+    },
+    "year_ago": {
+     "from": "2025-11-24",
+     "to": "2025-12-23",
+     "no_signal": 339,
+     "seen": 782
+    }
+   },
+   "bab": {
+    "now": {
+     "from": "2026-11-23",
+     "to": "2026-12-22",
+     "no_signal": 59,
+     "seen": 161
+    },
+    "year_ago": {
+     "from": "2025-11-24",
+     "to": "2025-12-23",
+     "no_signal": 9,
+     "seen": 66
+    }
+   },
+   "malacca": {
+    "now": {
+     "from": "2026-11-23",
+     "to": "2026-12-22",
+     "no_signal": 83,
+     "seen": 840
+    },
+    "year_ago": {
+     "from": "2025-11-24",
+     "to": "2025-12-23",
+     "no_signal": 17,
+     "seen": 838
+    }
+   }
+  }
+ },
  "seaway": {
   "month": "2026-11",
   "cargo": 34553,
@@ -53,7 +100,7 @@
   "url": "https://greatlakes-seaway.com/wp-content/uploads/2026/12/tonnage2026_11_en.pdf"
  },
  "meta": {
-  "generated_utc": "2026-12-30T15:51:48+00:00",
+  "generated_utc": "2026-12-30T17:41:54+00:00",
   "not_updated": []
  }
 }
