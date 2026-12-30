@@ -37,7 +37,7 @@ jobs:
         env:
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
           OPENEXCHANGERATES_APP_ID: ${{ secrets.OPENEXCHANGERATES_APP_ID }}
-          GFW_API_KEY: ${{ secrets.GFW_API_KEY }}
+          GFW_API_KEY: ${{ secrets.GLOBAL_FISHING_WATCH }}
         run: |
           if [ -n "${{ github.event.inputs.sector }}" ]; then
             python csi_scraper.py --sector ${{ github.event.inputs.sector }}
