@@ -43,8 +43,17 @@
   "deaths": 6917,
   "url": "https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026/2026-12-23"
  },
+ "radar": {},
+ "seaway": {
+  "month": "2026-11",
+  "cargo": 34553,
+  "cargo_before": 32499,
+  "ships": 3651,
+  "ships_before": 3476,
+  "url": "https://greatlakes-seaway.com/wp-content/uploads/2026/12/tonnage2026_11_en.pdf"
+ },
  "meta": {
-  "generated_utc": "2026-12-30T13:49:35+00:00",
+  "generated_utc": "2026-12-30T15:51:48+00:00",
   "not_updated": []
  }
 }

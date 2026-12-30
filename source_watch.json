@@ -1,0 +1,15 @@
+{
+ "checked": "2026-12-30",
+ "seen": [
+  "a91f93e6f5fb",
+  "f9a99c74ddfb"
+ ],
+ "fails": {
+  "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401": 1,
+  "https://www.tsb-bst.gc.ca/eng/stats/rail/data-5.html": 1,
+  "https://cwfis.cfs.nrcan.gc.ca/datamart": 1
+ },
+ "cannot_read": [
+  "Canada Energy Regulator, pipelines"
+ ]
+}
