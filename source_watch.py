@@ -84,10 +84,13 @@ def main():
     seen, fails, new, unread = set(state.get("seen", [])), state.get("fails", {}), [], []
     web = requests.Session()
     web.headers["User-Agent"] = "CriticalTO source check (info@criticalto.ca)"
-    for board, name, url in json.loads(PAGES.read_text(encoding="utf-8")):
+    for board, name, url, *_ in json.loads(PAGES.read_text(encoding="utf-8")):
         try:
             r = web.get(url, timeout=40)
             r.raise_for_status()
+            if not re.search("html", r.headers.get("Content-Type", "html"), re.I):
+                fails.pop(url, None)      # a data file or PDF: opening it is the check
+                continue
             text = readable(r.text)
             fails.pop(url, None)
             if len(" ".join(text.split())) < 400:
