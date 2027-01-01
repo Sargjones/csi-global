@@ -1,0 +1,263 @@
+{
+ "how_to_use": "Cargo through the St. Lawrence Seaway, both sections combined, in thousands of tonnes, from the Seaway's own reports. 'to' marks a year that is not finished. The scraper reads the newest monthly report into csi_data_latest.json and the page uses it for the current year. When the Seaway publishes the 'Final' report for a year (usually February or March), replace that year's figures here, remove 'to' and change 'url'. Years without 'mix' still need their cargo types from https://greatlakes-seaway.com/en/the-seaway/facts-figures/tonnage/ . Totals and ship passages 2006-2025: Table C6 of the 2025 Traffic Report. The cargo types add up to slightly less than the total (under 0.5%) in most years because the monthly report leaves out small amounts. In 2006 and 2007 the Seaway did not split dry and liquid bulk.",
+ "checked": "2027-01-01",
+ "years": [
+  {
+   "year": 2006,
+   "cargo": 47164,
+   "ships": 4613,
+   "mix": {
+    "grain": 11538,
+    "iron_ore": 11010,
+    "coal": 3714,
+    "other_bulk": 16327,
+    "general": 4544
+   },
+   "url": "https://greatlakes-seaway.com/wp-content/uploads/2019/10/tonnage2007_en.pdf"
+  },
+  {
+   "year": 2007,
+   "cargo": 43010,
+   "ships": 4450,
+   "mix": {
+    "grain": 10406,
+    "iron_ore": 11883,
+    "coal": 3179,
+    "other_bulk": 15113,
+    "general": 2407
+   },
+   "url": "https://greatlakes-seaway.com/wp-content/uploads/2019/10/tonnage2007_en.pdf"
+  },
+  {
+   "year": 2008,
+   "cargo": 40798,
+   "ships": 4232
+  },
+  {
+   "year": 2009,
+   "cargo": 30708,
+   "ships": 3631
+  },
+  {
+   "year": 2010,
+   "cargo": 36547,
+   "ships": 3925
+  },
+  {
+   "year": 2011,
+   "cargo": 37540,
+   "ships": 4227
+  },
+  {
+   "year": 2012,
+   "cargo": 39055,
+   "ships": 4083,
+   "mix": {
+    "grain": 8619,
+    "iron_ore": 10281,
+    "coal": 4596,
+    "dry_bulk": 10173,
+    "liquid_bulk": 3304,
+    "general": 2049
+   },
+   "url": "https://greatlakes-seaway.com/wp-content/uploads/2019/10/tonnage2013_en.pdf"
+  },
+  {
+   "year": 2013,
+   "cargo": 37055,
+   "ships": 3900,
+   "mix": {
+    "grain": 8374,
+    "iron_ore": 9923,
+    "coal": 4454,
+    "dry_bulk": 8946,
+    "liquid_bulk": 3699,
+    "general": 1623
+   },
+   "url": "https://greatlakes-seaway.com/wp-content/uploads/2019/10/tonnage2013_en.pdf"
+  },
+  {
+   "year": 2014,
+   "cargo": 39887,
+   "ships": 3937,
+   "mix": {
+    "grain": 12101,
+    "iron_ore": 6858,
+    "coal": 4204,
+    "dry_bulk": 10053,
+    "liquid_bulk": 3462,
+    "general": 3165
+   },
+   "url": "https://greatlakes-seaway.com/wp-content/uploads/2019/10/tonnage2015_en.pdf"
+  },
+  {
+   "year": 2015,
+   "cargo": 36250,
+   "ships": 3781,
+   "mix": {
+    "grain": 10859,
+    "iron_ore": 7181,
+    "coal": 2497,
+    "dry_bulk": 9864,
+    "liquid_bulk": 3100,
+    "general": 2679
+   },
+   "url": "https://greatlakes-seaway.com/wp-content/uploads/2019/10/tonnage2015_en.pdf"
+  },
+  {
+   "year": 2016,
+   "cargo": 35010,
+   "ships": 3774,
+   "mix": {
+    "grain": 11266,
+    "iron_ore": 6233,
+    "coal": 2248,
+    "dry_bulk": 8892,
+    "liquid_bulk": 3685,
+    "general": 2628
+   },
+   "url": "https://greatlakes-seaway.com/wp-content/uploads/2019/10/tonnage2017_en.pdf"
+  },
+  {
+   "year": 2017,
+   "cargo": 38280,
+   "ships": 4127,
+   "mix": {
+    "grain": 10174,
+    "iron_ore": 8227,
+    "coal": 2250,
+    "dry_bulk": 10383,
+    "liquid_bulk": 3779,
+    "general": 3409
+   },
+   "url": "https://greatlakes-seaway.com/wp-content/uploads/2019/10/tonnage2017_en.pdf"
+  },
+  {
+   "year": 2018,
+   "cargo": 41011,
+   "ships": 4389,
+   "mix": {
+    "grain": 12297,
+    "iron_ore": 7464,
+    "coal": 2545,
+    "dry_bulk": 10734,
+    "liquid_bulk": 4585,
+    "general": 3322
+   },
+   "url": "https://greatlakes-seaway.com/wp-content/uploads/2019/10/tonnage2019_en.pdf"
+  },
+  {
+   "year": 2019,
+   "cargo": 38375,
+   "ships": 4136,
+   "mix": {
+    "grain": 10463,
+    "iron_ore": 6910,
+    "coal": 2391,
+    "dry_bulk": 11631,
+    "liquid_bulk": 4693,
+    "general": 2193
+   },
+   "url": "https://greatlakes-seaway.com/wp-content/uploads/2019/10/tonnage2019_en.pdf"
+  },
+  {
+   "year": 2020,
+   "cargo": 37762,
+   "ships": 3856,
+   "mix": {
+    "grain": 13302,
+    "iron_ore": 6080,
+    "coal": 2439,
+    "dry_bulk": 10534,
+    "liquid_bulk": 3077,
+    "general": 2257
+   },
+   "url": "https://greatlakes-seaway.com/wp-content/uploads/2022/01/tonnage2021_12_en.pdf"
+  },
+  {
+   "year": 2021,
+   "cargo": 38193,
+   "ships": 3918,
+   "mix": {
+    "grain": 10609,
+    "iron_ore": 6872,
+    "coal": 2116,
+    "dry_bulk": 11378,
+    "liquid_bulk": 3233,
+    "general": 3909
+   },
+   "url": "https://greatlakes-seaway.com/wp-content/uploads/2022/01/tonnage2021_12_en.pdf"
+  },
+  {
+   "year": 2022,
+   "cargo": 36336,
+   "ships": 4008,
+   "mix": {
+    "grain": 9996,
+    "iron_ore": 6201,
+    "coal": 1771,
+    "dry_bulk": 11686,
+    "liquid_bulk": 3516,
+    "general": 3058
+   },
+   "url": "https://greatlakes-seaway.com/wp-content/uploads/2024/02/tonnage2023_en.pdf"
+  },
+  {
+   "year": 2023,
+   "cargo": 37561,
+   "ships": 3935,
+   "mix": {
+    "grain": 10496,
+    "iron_ore": 6321,
+    "coal": 2018,
+    "dry_bulk": 12321,
+    "liquid_bulk": 3634,
+    "general": 2693
+   },
+   "url": "https://greatlakes-seaway.com/wp-content/uploads/2024/02/tonnage2023_en.pdf"
+  },
+  {
+   "year": 2024,
+   "cargo": 36967,
+   "ships": 3952,
+   "mix": {
+    "grain": 11810,
+    "iron_ore": 5077,
+    "coal": 1891,
+    "dry_bulk": 11051,
+    "liquid_bulk": 3995,
+    "general": 3083
+   },
+   "url": "https://greatlakes-seaway.com/wp-content/uploads/2026/03/tonnage2025Final_en.pdf"
+  },
+  {
+   "year": 2025,
+   "cargo": 36953,
+   "ships": 3931,
+   "mix": {
+    "grain": 12907,
+    "iron_ore": 4924,
+    "coal": 1584,
+    "dry_bulk": 11305,
+    "liquid_bulk": 4014,
+    "general": 2170
+   },
+   "url": "https://greatlakes-seaway.com/wp-content/uploads/2026/03/tonnage2025Final_en.pdf"
+  },
+  {
+   "year": 2026,
+   "to": "2026-11",
+   "cargo": 34553,
+   "ships": 3651,
+   "mix": {
+    "grain": 10616,
+    "iron_ore": 4614,
+    "coal": 1247,
+    "dry_bulk": 12373,
+    "liquid_bulk": 3638,
+    "general": 2007
+   },
+   "url": "https://greatlakes-seaway.com/wp-content/uploads/2026/12/tonnage2026_11_en.pdf"
+  }
+ ]
+}

@@ -390,7 +390,16 @@ def seaway(today):
         if r.status_code == 200 and r.content[:4] == b"%PDF":
             text = " ".join(p.extract_text() or "" for p in PdfReader(io.BytesIO(r.content)).pages)
             (a, b), (c, d) = pair(text, "Total Cargo"), pair(text, "Total Transits")
-            return {"month": f"{month:%Y-%m}", "cargo": b, "cargo_before": a, "ships": d, "ships_before": c, "url": r.url}
+            out = {"month": f"{month:%Y-%m}", "cargo": b, "cargo_before": a, "ships": d, "ships_before": c, "url": r.url}
+            try:  # what the ships carried; left out if any line cannot be read
+                mix = {k: pair(text, name)[1] for k, name in (
+                    ("grain", "All Grain"), ("iron_ore", "Iron Ore"), ("coal", "Coal"), ("dry_bulk", "Dry Bulk"),
+                    ("liquid_bulk", "Liquid Bulk"), ("general", "General Cargo"))}
+                if abs(sum(mix.values()) - b) <= b * 0.01:
+                    out["mix"] = mix
+            except ValueError as e:
+                print(f"  note  Seaway cargo types: {e}")
+            return out
     raise ValueError("no monthly report found")
 
 
