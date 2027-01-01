@@ -392,11 +392,12 @@ def seaway(today):
             (a, b), (c, d) = pair(text, "Total Cargo"), pair(text, "Total Transits")
             out = {"month": f"{month:%Y-%m}", "cargo": b, "cargo_before": a, "ships": d, "ships_before": c, "url": r.url}
             try:  # what the ships carried; left out if any line cannot be read
-                mix = {k: pair(text, name)[1] for k, name in (
+                both = {k: pair(text, name) for k, name in (
                     ("grain", "All Grain"), ("iron_ore", "Iron Ore"), ("coal", "Coal"), ("dry_bulk", "Dry Bulk"),
                     ("liquid_bulk", "Liquid Bulk"), ("general", "General Cargo"))}
+                mix, before = ({k: v[i] for k, v in both.items()} for i in (1, 0))
                 if abs(sum(mix.values()) - b) <= b * 0.01:
-                    out["mix"] = mix
+                    out["mix"], out["mix_before"] = mix, before
             except ValueError as e:
                 print(f"  note  Seaway cargo types: {e}")
             return out

@@ -1,5 +1,5 @@
 {
- "how_to_use": "Cargo through the St. Lawrence Seaway, both sections combined, in thousands of tonnes, from the Seaway's own reports. 'to' marks a year that is not finished. The scraper reads the newest monthly report into csi_data_latest.json and the page uses it for the current year. When the Seaway publishes the 'Final' report for a year (usually February or March), replace that year's figures here, remove 'to' and change 'url'. Years without 'mix' still need their cargo types from https://greatlakes-seaway.com/en/the-seaway/facts-figures/tonnage/ . Totals and ship passages 2006-2025: Table C6 of the 2025 Traffic Report. The cargo types add up to slightly less than the total (under 0.5%) in most years because the monthly report leaves out small amounts. In 2006 and 2007 the Seaway did not split dry and liquid bulk.",
+ "how_to_use": "Cargo through the St. Lawrence Seaway, both sections combined, in thousands of tonnes, from the Seaway's own reports. 'to' marks a year that is not finished. The scraper reads the newest monthly report into csi_data_latest.json and the page uses it for the current year. When the Seaway publishes the 'Final' report for a year (usually February or March), replace that year's figures here, remove 'to' and change 'url'. 'before' holds the same months a year earlier, for a year that is not finished; remove it with 'to'. Totals and ship passages 2006-2025: Table C6 of the 2025 Traffic Report. The cargo types add up to slightly less than the total (under 0.5%) because the monthly report leaves out small amounts. From 2006 to 2011 the Seaway did not split dry and liquid bulk. 'flows' comes from Tables C3 and C4 of the yearly Traffic Report (usually March or April): update all of it together, and check that cargo to Canada equals 'Total inbound' and cargo from Canada equals 'Total outbound'.",
  "checked": "2027-01-01",
  "years": [
   {
@@ -31,22 +31,54 @@
   {
    "year": 2008,
    "cargo": 40798,
-   "ships": 4232
+   "ships": 4232,
+   "mix": {
+    "grain": 7592,
+    "iron_ore": 11932,
+    "coal": 3639,
+    "other_bulk": 15694,
+    "general": 1914
+   },
+   "url": "https://greatlakes-seaway.com/wp-content/uploads/2019/10/tonnage2009_en.pdf"
   },
   {
    "year": 2009,
    "cargo": 30708,
-   "ships": 3631
+   "ships": 3631,
+   "mix": {
+    "grain": 8181,
+    "iron_ore": 6971,
+    "coal": 2856,
+    "other_bulk": 11742,
+    "general": 913
+   },
+   "url": "https://greatlakes-seaway.com/wp-content/uploads/2019/10/tonnage2009_en.pdf"
   },
   {
    "year": 2010,
    "cargo": 36547,
-   "ships": 3925
+   "ships": 3925,
+   "mix": {
+    "grain": 9207,
+    "iron_ore": 9742,
+    "coal": 3696,
+    "other_bulk": 12322,
+    "general": 1543
+   },
+   "url": "https://greatlakes-seaway.com/wp-content/uploads/2019/10/tonnage2011_en.pdf"
   },
   {
    "year": 2011,
    "cargo": 37540,
-   "ships": 4227
+   "ships": 4227,
+   "mix": {
+    "grain": 8613,
+    "iron_ore": 8824,
+    "coal": 3740,
+    "other_bulk": 14852,
+    "general": 1493
+   },
+   "url": "https://greatlakes-seaway.com/wp-content/uploads/2019/10/tonnage2011_en.pdf"
   },
   {
    "year": 2012,
@@ -257,7 +289,43 @@
     "liquid_bulk": 3638,
     "general": 2007
    },
-   "url": "https://greatlakes-seaway.com/wp-content/uploads/2026/12/tonnage2026_11_en.pdf"
+   "url": "https://greatlakes-seaway.com/wp-content/uploads/2026/12/tonnage2026_11_en.pdf",
+   "before": {
+    "cargo": 32499,
+    "grain": 10822,
+    "iron_ore": 4506,
+    "coal": 1412,
+    "dry_bulk": 10117,
+    "liquid_bulk": 3590,
+    "general": 2004
+   }
   }
- ]
+ ],
+ "flows": {
+  "year": 2025,
+  "unit": "tonnes",
+  "pairs": {
+   "ca_ca": 17136788,
+   "ca_us": 2042544,
+   "ca_ov": 4883229,
+   "us_ca": 6638440,
+   "us_us": 50365,
+   "us_ov": 1432283,
+   "ov_ca": 3024953,
+   "ov_us": 1744893
+  },
+  "ports_in": {
+   "ON": 13208285,
+   "QC": 12340777,
+   "AT": 393388,
+   "X": 857731
+  },
+  "ports_out": {
+   "ON": 18684755,
+   "QC": 4758449,
+   "AT": 309949,
+   "X": 309408
+  },
+  "url": "https://greatlakes-seaway.com/wp-content/uploads/2026/03/traffic_report_2025_en.pdf"
+ }
 }
