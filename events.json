@@ -1,0 +1,404 @@
+{
+ "how_to_use": "The source for the places and the past events on global.criticalto.ca. For a live event: add a new line at the top of 'log' (date, text, source name, source link), rewrite what, how and could only if they changed, and set 'checked'. Never delete an old log line; if one was wrong, add a line that corrects it. When you write a new text message, move the old one to 'old_texts'. When an event is over, move it to 'past' with its end date and what it showed, and set the place to what is true now. Use the exact words officials use, in quotation marks, with the other side's words beside them. messages.json holds the current texts only; keep it the same as 'text' here.",
+ "stale_after_days": {
+  "Act": 2,
+  "Prepare": 4,
+  "Watch": 7,
+  "Easing": 14
+ },
+ "places": [
+  {
+   "key": "peru",
+   "name": "Peru",
+   "level": "Act",
+   "title": "Heavy rain and mudslides, now worst in the north",
+   "since": "2026-12-27",
+   "checked": "2027-01-01",
+   "next": [
+    "2027-01-04",
+    "Our text message expires. We check the forecast again before then."
+   ],
+   "what": "Mudslides began outside Lima on December 27. The heaviest rain has since moved north. By December 29, 46 points on main roads were closed or restricted, and the approach to a bridge near Talara had collapsed. A mudslide in Huancavelica killed a woman of about 75. The weather service’s red alert runs to January 1, with up to 120 mm of rain a day possible on the north coast.",
+   "how": "The sea off Peru is warmer than any on record, and that brings rain to a dry coast. Peru’s El Niño committee says it could stay at its highest strength until March 2027. The weather service expects more rain than normal along the whole coast from January to March.",
+   "could": "Slides can cut roads, power and piped water for days. Families near Huancayo who lost homes in earthquakes in July and August are more exposed: by December 24, 655 of 1,217 temporary homes were in place.",
+   "log": [
+    [
+     "2027-01-01",
+     "Last day of the red alert. Up to 120 mm of rain a day was possible on the north coast.",
+     "El Comercio",
+     "https://elcomercio.pe/peru/ano-nuevo-bajo-lluvias-extremas-preven-precipitaciones-de-hasta-120-mm-en-el-norte-y-huaico-en-huancavelica-dejo-una-fallecida-noticia/"
+    ],
+    [
+     "2026-12-31",
+     "Chulucanas, in Piura, was reported to have had 210.7 mm of rain. A death was reported in Huancavelica.",
+     "Agrolatam",
+     "https://www.agrolatam.com/peru/agricultura-peru/ano-nuevo-con-lluvias-extremas-preven-hasta-120-mm-y-hay-46-puntos-viales-afectados/"
+    ],
+    [
+     "2026-12-29",
+     "46 points on main roads were affected: 22 closed and 24 restricted.",
+     "El Comercio",
+     "https://elcomercio.pe/peru/ano-nuevo-bajo-lluvias-extremas-preven-precipitaciones-de-hasta-120-mm-en-el-norte-y-huaico-en-huancavelica-dejo-una-fallecida-noticia/"
+    ],
+    [
+     "2026-12-28",
+     "15 homes were reported to have collapsed in Chicama, on the north coast. We drafted our first text.",
+     "Correo",
+     "https://diariocorreo.pe/edicion/la-libertad/el-nino-golpea-y-deja-15-casas-colapsadas-la-libertad-peru-noticia/"
+    ],
+    [
+     "2026-12-27",
+     "Heavy rain set off mudslides in Chosica, outside Lima.",
+     "Infobae",
+     "https://www.infobae.com/peru/2026/12/28/lluvias-y-huaicos-por-el-fenomeno-el-nino-en-vivo-chosica-tacna-tumbes-piura-y-lambayeque-soportaran-precipitaciones-este-lunes-28-de-diciembre/"
+    ]
+   ],
+   "sources": [
+    [
+     "El Comercio, on the rain and roads",
+     "https://elcomercio.pe/peru/ano-nuevo-bajo-lluvias-extremas-preven-precipitaciones-de-hasta-120-mm-en-el-norte-y-huaico-en-huancavelica-dejo-una-fallecida-noticia/"
+    ],
+    [
+     "ENFEN, Peru’s El Niño committee",
+     "https://enfen.imarpe.gob.pe/download/comunicado-oficial-enfen-n-22-2026/"
+    ],
+    [
+     "forecast for January to March, El Estado del Perú",
+     "https://elestadodelperu.com/caucau/lluvias/"
+    ],
+    [
+     "Huancayo homes, HYTimes",
+     "https://hytimes.pe/entregan-138-viviendas-temporales-a-damnificados-por-sismos-en-junin-mediante-obras-por-impuestos/"
+    ],
+    [
+     "storing water, U.S. Centers for Disease Control and Prevention",
+     "https://cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html"
+    ]
+   ],
+   "text": {
+    "written": "2027-01-01",
+    "ends": "2027-01-04",
+    "items": [
+     [
+      "es",
+      "CSI BORRADOR 1 ene: Lluvias fuertes al norte y huaicos. No se acerque a cauces ni quebradas. Ubique la zona alta segura. Guarde 12 litros de agua por persona.",
+      "Spanish, one text long. Translated by AI and not yet checked by a native speaker. Written without accents so it fits one text. In the Andes, many people would need it in Quechua."
+     ],
+     [
+      "en",
+      "CSI DRAFT 1 Jan: Heavy rain in the north, and mudslides. Keep away from rivers and dry streams. Know the way to high ground. Store 12 litres of water a person.",
+      "English, one text long."
+     ]
+    ]
+   },
+   "old_texts": [
+    {
+     "written": "2026-12-28",
+     "en": "CSI DRAFT 28 Dec: Heavy rain and mudslides. Stay away from rivers and dry stream beds. Know the way to high ground. Store 12 litres of water a person.",
+     "es": "CSI BORRADOR 28 dic: Lluvias fuertes y huaicos. No se acerque a cauces ni quebradas. Ubique la zona alta segura. Guarde 12 litros de agua por persona."
+    }
+   ]
+  },
+  {
+   "key": "bolivia",
+   "name": "Bolivia",
+   "level": "Prepare",
+   "title": "The main road keeps closing. It last reopened on December 31.",
+   "since": "2026-12-27",
+   "checked": "2027-01-01",
+   "next": [
+    "2027-01-04",
+    "Our text message expires. We check the road again before then."
+   ],
+   "what": "The new highway between Cochabamba and Santa Cruz, two of the largest cities, was cut by slides on December 27 and again on December 31, this time in three places. Crews cleared it the same day and buses started running again.",
+   "how": "The same warm Pacific that brings rain to Peru is bringing a wet season to Bolivia. The state fuel company says it is sending out 5.7 million litres of diesel a day, enough for the country, but it still has to travel by road.",
+   "could": "A closed road can leave a farm or clinic short of diesel and cooking gas. About eight in ten rural homes have a mobile phone, but only about half have internet, so the text gives a free number to call, not a website.",
+   "log": [
+    [
+     "2026-12-31",
+     "Slides closed the road from midnight at Cristal Mayu, El Sillar and Villa Barrientos. It reopened the same day.",
+     "eju.tv",
+     "https://eju.tv/2026/12/atencion-viajeros-abc-habilita-la-ruta-nueva-cochabamba-santa-cruz-tras-derrumbes-en-tres-sectores/"
+    ],
+    [
+     "2026-12-30",
+     "We drafted a text telling people to call before a long trip.",
+     "Red Uno, on the road line",
+     "https://www.reduno.com.bo/noticias/que-rutas-estan-cerradas-la-abc-publica-el-reporte-actualizado-de-bloqueos-20266593414"
+    ],
+    [
+     "2026-12-28",
+     "The road reopened, with one lane in some places.",
+     "Red Uno",
+     "https://www.reduno.com.bo/noticias/como-esta-la-ruta-santa-cruz-cochabamba-tras-los-derrumbes-20261228085204"
+    ],
+    [
+     "2026-12-27",
+     "A slide closed the new highway between Cochabamba and Santa Cruz.",
+     "Red Uno",
+     "https://reduno.com.bo/noticias/derrumbe-por-mazamorra-corta-el-transito-en-la-carretera-nueva-cochabamba-santa-cruz-20261227092226"
+    ]
+   ],
+   "sources": [
+    [
+     "La Patria, on the December 31 slide",
+     "https://lapatria.bo/enfoque-nacional/regiones/mazamorra-corta-paso-via-nueva-cochabambasanta-cruz/"
+    ],
+    [
+     "Agencia Boliviana de Información, on diesel",
+     "https://abi.bo/ypfb-despacha-57-millones-de-litros-diarios-de-diesel-y-garantiza-el-abastecimiento-en-bolivia/"
+    ],
+    [
+     "2024 census, ATB",
+     "https://www.atb.com.bo/2025/10/12/casi-el-70-de-la-poblacion-tiene-acceso-a-red-movil-en-bolivia/"
+    ]
+   ],
+   "text": {
+    "written": "2026-12-30",
+    "ends": "2027-01-04",
+    "items": [
+     [
+      "es",
+      "CSI BORRADOR 30 dic: La lluvia causa derrumbes. Antes de viajar lejos, llame gratis al 800-10-7222 y pregunte por su ruta. Cambie su garrafa a tiempo.",
+      "Spanish, one text long. Translated by AI and not yet checked by a native speaker. Written without accents so it fits one text. Many rural homes would need it in Quechua or Aymara."
+     ],
+     [
+      "en",
+      "CSI DRAFT 30 Dec: Rain keeps causing slides on roads. Before a long trip, call 800-10-7222, free, to ask if your road is open. Replace cooking gas early.",
+      "English, one text long."
+     ]
+    ]
+   },
+   "old_texts": []
+  },
+  {
+   "key": "bangladesh",
+   "name": "Bangladesh",
+   "level": "Prepare",
+   "title": "The rice season needs fuel and fertilizer now",
+   "since": "2026-12-28",
+   "checked": "2027-01-01",
+   "next": [
+    "2027-01-10",
+    "Our text message expires."
+   ],
+   "what": "Few ships are getting through the Strait of Hormuz, the way out of the Persian Gulf, and attacks nearby go on. On January 1 the UK’s maritime office reported a tanker struck by an unknown projectile off Oman. Bangladesh has relied on that route for much of its gas.",
+   "how": "Ten shipments of liquefied gas were due in December, 11% more gas than in November. Supply is better, but still depends on a route that is not safe. On December 30 the government approved buying 70,000 tonnes of urea. It is holding the price of diesel at 135 taka a litre in January.",
+   "could": "Boro rice, the main crop, is planted in December and January. About three quarters of the main irrigation pumps run on diesel, and most fertilizer is imported. Diesel costs 35 taka a litre more than in March.",
+   "log": [
+    [
+     "2027-01-01",
+     "The UK’s maritime office reported a tanker struck by an unknown projectile nine nautical miles off Sohar, Oman. No one was reported hurt.",
+     "Gulf News",
+     "https://gulfnews.com/world/gulf/oman/tanker-reports-explosion-off-oman-as-uk-issues-maritime-warning-near-strait-of-hormuz-1.500802186"
+    ],
+    [
+     "2026-12-31",
+     "The government kept fuel prices the same for January. Diesel stays at 135 taka a litre.",
+     "Dhaka Tribune",
+     "https://www.dhakatribune.com/business/429139/fuel-prices-to-remain-unchanged-in-january"
+    ],
+    [
+     "2026-12-30",
+     "The government approved buying 70,000 tonnes of urea.",
+     "The Business Standard",
+     "https://www.tbsnews.net/agriculture/ccgp-approves-import-70000-tonnes-urea-1647286"
+    ],
+    [
+     "2026-12-28",
+     "We drafted a text for farmers planting boro rice.",
+     "The Financial Express, on gas shipments",
+     "https://thefinancialexpress.com.bd/trade/bangladesh-to-import-10-lng-cargoes-this-month"
+    ]
+   ],
+   "sources": [
+    [
+     "The Daily New Nation, on fuel prices",
+     "https://dailynewnation.com/news/881987"
+    ],
+    [
+     "The Financial Express, on gas shipments",
+     "https://thefinancialexpress.com.bd/trade/bangladesh-to-import-10-lng-cargoes-this-month"
+    ],
+    [
+     "Daily Waadaa, on the rice season",
+     "https://www.dailywaadaa.com/analysis/2026/11/27/not-famine-perhaps-but-is-hunger-looming"
+    ]
+   ],
+   "text": {
+    "written": "2026-12-28",
+    "ends": "2027-01-10",
+    "items": [
+     [
+      "bn",
+      "CSI খসড়া ২৮ ডিসেম্বর: উপসাগর থেকে জ্বালানি এখনও কম আসছে। বোরো ধান লাগাবেন? এপ্রিল পর্যন্ত ডিজেল ও ইউরিয়া নিয়ে এখনই ডিলারের সঙ্গে কথা বলুন। বিদ্যুৎ থাকলে বাতি চার্জ দিন।",
+      "Bangla, three texts long. Bangla letters take more room than English ones. Translated by AI and not yet checked by a native speaker."
+     ],
+     [
+      "en",
+      "CSI DRAFT 28 Dec: Gulf fuel supply is still limited. Planting boro rice? Ask your dealer now about diesel and urea to April. Charge lamps when power is on.",
+      "English, one text long."
+     ]
+    ]
+   },
+   "old_texts": []
+  },
+  {
+   "key": "kenya",
+   "name": "Kenya",
+   "level": "Easing",
+   "title": "Pump prices have come down a little",
+   "since": "2026-12-28",
+   "checked": "2026-12-28",
+   "next": [
+    "2027-01-14",
+    "The regulator’s prices run out, and new ones are set."
+   ],
+   "what": "The Strait of Hormuz is still mostly shut, but world oil prices fell in early December on hopes of peace.",
+   "how": "From December 15 to January 14, the most a Nairobi station may charge for diesel is KSh 224.76 a litre, down 3 shillings. Kerosene fell by KSh 24.63 to KSh 195.24.",
+   "could": "Cooking and lighting with kerosene costs less this month. About 26% of the country’s fertilizer comes through Hormuz, so supply for the March planting is the thing to watch.",
+   "log": [
+    [
+     "2026-12-15",
+     "New maximum prices took effect. Kerosene fell by KSh 24.63 a litre.",
+     "Daily News Egypt",
+     "https://africa.dailynewsegypt.com/kenya-epra-fuel-prices-kerosene-cut/"
+    ]
+   ],
+   "sources": [
+    [
+     "Daily News Egypt, on the regulator’s prices",
+     "https://africa.dailynewsegypt.com/kenya-epra-fuel-prices-kerosene-cut/"
+    ],
+    [
+     "Mongabay, on fertilizer",
+     "https://news.mongabay.com/2026/07/running-on-empty-how-the-gulf-war-is-threatening-kenyas-food-security/amp/"
+    ]
+   ],
+   "text": null,
+   "old_texts": []
+  },
+  {
+   "key": "caribbean",
+   "name": "Cuba’s neighbours",
+   "level": "Watch",
+   "title": "Flights are returning. We found no shortages.",
+   "since": "2026-12-28",
+   "checked": "2027-01-01",
+   "next": [
+    "2027-01-04",
+    "Europe’s advice to avoid Cuban airspace is due for review."
+   ],
+   "what": "In a statement at 2:08 a.m. on December 28, the White House said the U.S. military had “launched a precision strike against Cuba.” Cuba’s president called it “a limited but completely unjustified attack” and said one person was injured. Cuba’s ambassador to the United Nations called it “illegal, unjustified, and unprovoked military aggression.” On December 31 the U.S. president said “All options are open.” The same day Cuba’s deputy foreign minister said Cuba was open to meeting U.S. officials in person if Washington respects Cuba.",
+   "how": "U.S. airlines were barred from Cuban airspace, so flights to Jamaica and other places went around it. The first U.S. airline flights crossed Cuba again on December 30, on the way to Jamaica. Limits over eastern Cuba were set to run to January 1. Cuba’s fuel imports had already been mostly blocked since January 2026.",
+   "could": "We found no report that this has cut fuel, food or water in nearby countries. The Cayman Islands said supplies were arriving on time. The central bank of Curaçao and Sint Maarten said longer routes or higher insurance could raise freight costs, but saw no major harm yet.",
+   "log": [
+    [
+     "2026-12-31",
+     "interCaribbean Airways flew to Havana again. The U.S. president said “All options are open.”",
+     "Antigua News",
+     "https://antigua.news/on-live/us-strikes-cuba-havana-live-updates"
+    ],
+    [
+     "2026-12-30",
+     "Two flights from Miami to Jamaica were the first by a U.S. airline to cross Cuba since the strike.",
+     "Forbes",
+     "https://www.forbes.com/sites/baileyberg/2026/12/28/how-the-us-strikes-on-cuba-are-disrupting-caribbean-travel/"
+    ],
+    [
+     "2026-12-28",
+     "The White House announced “a precision strike against Cuba.” Cuba’s president called it “a limited but completely unjustified attack.” U.S. airlines were barred from Cuban airspace.",
+     "NPR",
+     "https://www.npr.org/2026/12/28/nx-s1-6093249/trump-cuba-us-strike"
+    ]
+   ],
+   "sources": [
+    [
+     "White House statement, copied by BNO News",
+     "https://bnonews.com/whpool/dIcy0thj"
+    ],
+    [
+     "NPR",
+     "https://www.npr.org/2026/12/28/nx-s1-6093249/trump-cuba-us-strike"
+    ],
+    [
+     "CBS News",
+     "https://www.cbsnews.com/news/cuba-us-military-strikes/"
+    ],
+    [
+     "Antigua News, live updates",
+     "https://antigua.news/on-live/us-strikes-cuba-havana-live-updates"
+    ],
+    [
+     "Forbes, on flights",
+     "https://www.forbes.com/sites/baileyberg/2026/12/28/how-the-us-strikes-on-cuba-are-disrupting-caribbean-travel/"
+    ],
+    [
+     "Al Jazeera, on fuel",
+     "https://www.aljazeera.com/news/2026/12/27/dominican-republic-seizes-cuba-bound-fuel-shipment"
+    ]
+   ],
+   "text": null,
+   "old_texts": []
+  }
+ ],
+ "past": [
+  {
+   "id": "bolivia-diesel-2026",
+   "place": "Bolivia",
+   "cause": "Protest and price",
+   "title": "Blockades over the price of diesel",
+   "start": "2026-11-30",
+   "end": "2026-12-13",
+   "what": "Diesel went from 9.80 bolivianos a litre before September 19 to 20.57 on November 24. Drivers and farm groups blocked highways in four regions. On December 8 the government and the drivers’ unions agreed on 17.90 for three months. Some blockades in Santa Cruz lasted longer.",
+   "reach": "The blockade on the road to Trinidad, in the Beni region, put food and fuel supplies there at risk. Fuel deliveries began to return to normal on December 12 and 13.",
+   "showed": "A place can run short while the country has fuel, if the road is closed. That is why our Bolivia text gives a road line to call.",
+   "texts": "None. We were not yet drafting texts.",
+   "sources": [
+    [
+     "América Económica, on prices",
+     "https://americaeconomica.com/noticia/bolivia/bolivia-rebaja-el-precio-del-diesel-para-poner-fin-a-nueve-dias-de-huelga-y-bloqueos.html"
+    ],
+    [
+     "Visión 360, December 10",
+     "https://www.vision360.bo/noticias/2026/12/10/81129-persisten-seis-bloqueos-por-el-diesel-y-cortan-rutas-entre-santa-cruz-beni-y-cochabamba"
+    ],
+    [
+     "La Patria, on the agreement",
+     "https://lapatria.bo/actualidad/politica/gobierno-cierra-conflicto-diesel-promete-optimizar-costos/"
+    ],
+    [
+     "Sputnik Mundo, on deliveries",
+     "https://x.com/SputnikMundo/status/2132392655095025908"
+    ]
+   ]
+  },
+  {
+   "id": "peru-junin-2026",
+   "place": "Peru",
+   "cause": "Earthquake",
+   "title": "Earthquakes near Huancayo",
+   "start": "2026-07-18",
+   "end": null,
+   "ongoing": "Rebuilding goes on",
+   "what": "A magnitude 5.1 earthquake on the evening of July 18 killed six people near Huancayo, in the Andes. More followed in August. By July 20, 48 homes were reported destroyed and more than 250 damaged.",
+   "reach": "Many homes there are built of mud brick. Families lost shelter in the cold season. By December 24, 655 of 1,217 temporary homes were in place, as the rains began.",
+   "showed": "One disaster sets up the next. Families still without a solid home are more exposed to this season’s rain.",
+   "texts": "None. We were not yet drafting texts.",
+   "sources": [
+    [
+     "RNZ and AFP",
+     "https://www.rnz.co.nz/news/world/747769/earthquake-of-5-point-1-magnitude-kills-six-in-peru"
+    ],
+    [
+     "Kalasuara, on homes",
+     "https://kalasuara.com/en/news/peru-earthquake-death-toll-rises-to-six-in-junin-region.html"
+    ],
+    [
+     "HYTimes, on temporary homes",
+     "https://hytimes.pe/entregan-138-viviendas-temporales-a-damnificados-por-sismos-en-junin-mediante-obras-por-impuestos/"
+    ]
+   ]
+  }
+ ]
+}
